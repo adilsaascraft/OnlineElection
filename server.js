@@ -7,23 +7,28 @@ import helmet from "helmet";
 import compression from "compression";
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 
 import connectDB from "./config/db.js";
 
-//import swaggerRoutes from "./routes/swaggerRoutes.js";
+import swaggerRoutes from "./routes/swaggerRoutes.js";
+import adminAuthRoutes from "./routes/adminAuthRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
+
 import errorHandler from "./middlewares/errorHandler.js";
 
 // Connect Database
+
 await connectDB();
 
 const app = express();
 
-// Trust the first reverse proxy.
-// Ensure this matches your actual deployment topology.
+// Trust Reverse Proxy
+
 app.set("trust proxy", 1);
 
 // Allowed Origins
+
 const allowedOrigins = [
   "http://localhost:3000",
   "http://localhost:3001",
@@ -34,10 +39,9 @@ const allowedOrigins = [
   .map((origin) => origin.replace(/\/$/, ""));
 
 // CORS Configuration
+
 const corsOptions = {
   origin(origin, callback) {
-    // Allow Postman, server-to-server requests and other
-    // clients that do not send an Origin header.
     if (!origin) {
       return callback(null, true);
     }
@@ -56,11 +60,13 @@ const corsOptions = {
 };
 
 // Global Rate Limiter
+
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 200,
   standardHeaders: true,
   legacyHeaders: false,
+
   message: {
     success: false,
     message: "Too many requests. Please try again later.",
@@ -68,6 +74,7 @@ const limiter = rateLimit({
 });
 
 // Middlewares
+
 app.use(helmet());
 app.use(compression());
 app.use(cors(corsOptions));
@@ -88,14 +95,14 @@ app.use(
 
 app.use(cookieParser());
 
+// Morgan
+
 if (process.env.NODE_ENV !== "production") {
   app.use(morgan("dev"));
 }
 
-// Swagger
-//app.use("/api-docs", swaggerRoutes);
-
 // Health Check
+
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -105,8 +112,14 @@ app.get("/", (req, res) => {
   });
 });
 
-// API Routes
-//app.use("/api/auth", authRoutes);
+// Swagger
+app.use("/api-docs", swaggerRoutes);
+
+// Admin Authentication Routes
+app.use("/api/admin/auth", adminAuthRoutes);
+
+// Admin Routes
+app.use("/api/admin", adminRoutes);
 
 // 404 Route
 app.use((req, res) => {

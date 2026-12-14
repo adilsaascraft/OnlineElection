@@ -1,6 +1,10 @@
 
-// const paths = {
-  
-// };
+import adminAuthPaths from "./adminAuth.swagger.js";
+import adminPaths from "./admin.swagger.js";
 
-// export default paths;
+const paths = {
+  ...adminAuthPaths,
+  ...adminPaths,
+};
+
+export default paths;

@@ -1,78 +1,73 @@
-// import swaggerJsdoc from "swagger-jsdoc";
 
-// import paths from "./index.js";
-// import schemas from "./schemas.js";
+import swaggerJsdoc from "swagger-jsdoc";
 
-// const options = {
-//   definition: {
-//     openapi: "3.0.3",
+import paths from "./index.js";
+import schemas from "./schemas.js";
 
-//     info: {
-//       title: "Online Election API",
-//       version: "1.0.0",
-//       description: "Official REST API documentation for the Online Election Backend.",
-//     },
+const options = {
+  definition: {
+    openapi: "3.0.3",
 
-//     servers: [
-//       {
-//         url: `http://localhost:${process.env.PORT || 5000}/api`,
-//         description: "Local Development",
-//       },
-//       {
-//         url: `${process.env.API_BASE_URL}/api`,
-//         description: "Production",
-//       },
-//     ],
+    info: {
+      title: "Online Election API",
+      version: "1.0.0",
+      description:
+        "Official REST API documentation for Online Election Backend.",
+    },
 
-//     tags: [
-//       {
-//         name: "Authentication",
-//         description: "User authentication and session management APIs.",
-//       },
-//       {
-//         name: "Users",
-//         description: "User registration and user-related APIs.",
-//       },
-//       {
-//         name: "Admin",
-//         description: "Admin account and authentication APIs.",
-//       },
-//     ],
+    servers: [
+      {
+        url: `http://localhost:${process.env.PORT || 5000}/api`,
+        description: "Local Development",
+      },
+      ...(process.env.API_BASE_URL
+        ? [
+            {
+              url: `${process.env.API_BASE_URL}/api`,
+              description: "Production",
+            },
+          ]
+        : []),
+    ],
 
-//     components: {
-//       securitySchemes: {
-//         bearerAuth: {
-//           type: "http",
-//           scheme: "bearer",
-//           bearerFormat: "JWT",
-//         },
+    tags: [
+      {
+        name: "Admin Authentication",
+        description:
+          "Admin registration and OTP-based authentication.",
+      },
+      {
+        name: "Admin",
+        description: "Admin profile and management APIs.",
+      },
+    ],
 
-//         refreshCookie: {
-//           type: "apiKey",
-//           in: "cookie",
-//           name: "refreshToken",
-//           description:
-//             "HTTP-only refresh token cookie set automatically after successful login.",
-//         },
-//       },
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: "http",
+          scheme: "bearer",
+          bearerFormat: "JWT",
+        },
 
-//       schemas,
-//     },
+        refreshCookie: {
+          type: "apiKey",
+          in: "cookie",
+          name: "refreshToken",
+          description:
+            "HTTP-only refresh token cookie.",
+        },
+      },
 
-//     // Protected by default.
-//     // Public endpoints override this using security: [].
-//     security: [
-//       {
-//         bearerAuth: [],
-//       },
-//     ],
+      schemas,
+    },
 
-//     paths,
-//   },
+    paths,
+  },
 
-//   apis: [],
-// };
+  apis: [],
+};
 
-// const swaggerSpec = swaggerJsdoc(options);
+const swaggerSpec = swaggerJsdoc(options);
 
-// export default swaggerSpec;
+export default swaggerSpec;

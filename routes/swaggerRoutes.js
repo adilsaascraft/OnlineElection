@@ -1,3 +1,4 @@
+
 import express from "express";
 import swaggerUi from "swagger-ui-express";
 
@@ -11,7 +12,7 @@ router.use(
   swaggerUi.setup(swaggerSpec, {
     explorer: true,
 
-    customSiteTitle: "MedTalk API Documentation",
+    customSiteTitle: "Online Election API Documentation",
 
     swaggerOptions: {
       persistAuthorization: true,

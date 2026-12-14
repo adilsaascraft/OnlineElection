@@ -27,7 +27,7 @@ const sendEmail = async ({
 
       from: {
         address: process.env.ZEPTO_FROM,
-        name: "MedTalk",
+        name: "Online Election",
       },
 
       to: [
