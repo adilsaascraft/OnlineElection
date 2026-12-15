@@ -14,6 +14,9 @@ import connectDB from "./config/db.js";
 import swaggerRoutes from "./routes/swaggerRoutes.js";
 import adminAuthRoutes from "./routes/adminAuthRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
+import userAuthRoutes from "./routes/userAuthRoutes.js";
+import userRoutes from "./routes/userRoutes.js";
+import adminUserRoutes from "./routes/adminUserRoutes.js";
 
 import errorHandler from "./middlewares/errorHandler.js";
 
@@ -118,8 +121,17 @@ app.use("/api-docs", swaggerRoutes);
 // Admin Authentication Routes
 app.use("/api/admin/auth", adminAuthRoutes);
 
-// Admin Routes
+// Admin Profile Routes
 app.use("/api/admin", adminRoutes);
+
+// Admin User Management Routes
+app.use("/api/admin/users", adminUserRoutes);
+
+// User Authentication Routes
+app.use("/api/user/auth", userAuthRoutes);
+
+// User Routes
+app.use("/api/user", userRoutes);
 
 // 404 Route
 app.use((req, res) => {

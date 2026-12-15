@@ -33,12 +33,23 @@ const options = {
     tags: [
       {
         name: "Admin Authentication",
-        description:
-          "Admin registration and OTP-based authentication.",
+        description: "Admin registration and OTP-based authentication.",
       },
       {
         name: "Admin",
         description: "Admin profile and management APIs.",
+      },
+      {
+        name: "User Authentication",
+        description: "User registration and OTP-based authentication.",
+      },
+      {
+        name: "User",
+        description: "Authenticated User APIs.",
+      },
+      {
+        name: "Admin User Management",
+        description: "Admin APIs for managing Users and their sessions.",
       },
     ],
 
@@ -54,8 +65,14 @@ const options = {
           type: "apiKey",
           in: "cookie",
           name: "refreshToken",
-          description:
-            "HTTP-only refresh token cookie.",
+          description: "Admin HTTP-only refresh token cookie.",
+        },
+
+        userRefreshCookie: {
+          type: "apiKey",
+          in: "cookie",
+          name: "userRefreshToken",
+          description: "User HTTP-only refresh token cookie.",
         },
       },
 

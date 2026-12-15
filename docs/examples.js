@@ -1,5 +1,6 @@
 
 export const examples = {
+  // Admin
   registerAdmin: {
     name: "Asif Khan",
     email: "admin@example.com",
@@ -21,6 +22,36 @@ export const examples = {
 
   mobileOtpVerify: {
     mobile: "+919876543210",
+    otp: "123456",
+  },
+
+  // User
+  registerUser: {
+    name: "Rahul Sharma",
+    email: "rahul@example.com",
+    mobile: "+919876543210",
+    membershipNumber: "MEM-2026-001",
+  },
+
+  userEmailOtpRequest: {
+    email: "rahul@example.com",
+    membershipNumber: "MEM-2026-001",
+  },
+
+  userMobileOtpRequest: {
+    mobile: "+919876543210",
+    membershipNumber: "MEM-2026-001",
+  },
+
+  userEmailOtpVerify: {
+    email: "rahul@example.com",
+    membershipNumber: "MEM-2026-001",
+    otp: "123456",
+  },
+
+  userMobileOtpVerify: {
+    mobile: "+919876543210",
+    membershipNumber: "MEM-2026-001",
     otp: "123456",
   },
 };

@@ -26,31 +26,37 @@ const UserSessionSchema = new mongoose.Schema(
     // Device Information
     deviceId: {
       type: String,
+      trim: true,
       default: null,
     },
 
     deviceName: {
       type: String,
+      trim: true,
       default: null,
     },
 
     browser: {
       type: String,
+      trim: true,
       default: null,
     },
 
     operatingSystem: {
       type: String,
+      trim: true,
       default: null,
     },
 
     platform: {
       type: String,
+      trim: true,
       default: null,
     },
 
     appVersion: {
       type: String,
+      trim: true,
       default: null,
     },
 
@@ -74,7 +80,6 @@ const UserSessionSchema = new mongoose.Schema(
     isActive: {
       type: Boolean,
       default: true,
-      index: true,
     },
 
     lastActivityAt: {
@@ -115,8 +120,7 @@ const UserSessionSchema = new mongoose.Schema(
   },
 );
 
-// Only one active session per user.
-// Inactive historical sessions are allowed.
+// Only one active session per user
 UserSessionSchema.index(
   { user: 1 },
   {
@@ -127,26 +131,32 @@ UserSessionSchema.index(
   },
 );
 
-// Session expiry: MongoDB deletes expired records automatically.
-UserSessionSchema.index(
-  { expiresAt: 1 },
-  {
-    expireAfterSeconds: 0,
-  },
-);
-
-// Virtual
-UserSessionSchema.virtual("isExpired").get(function () {
-  return this.expiresAt <= new Date();
+// User session history
+UserSessionSchema.index({
+  user: 1,
+  createdAt: -1,
 });
 
-// Update last activity at most once every five minutes.
+// Session expiry lookup
+UserSessionSchema.index({
+  expiresAt: 1,
+});
+
+// Virtual: Session Expiry
+UserSessionSchema.virtual("isExpired").get(function () {
+  return Boolean(
+    this.expiresAt &&
+    this.expiresAt.getTime() <= Date.now()
+  );
+});
+
+// Update last activity
 UserSessionSchema.methods.touch = async function () {
   const now = new Date();
 
   if (
     !this.lastActivityAt ||
-    now.getTime() - this.lastActivityAt.getTime() >
+    now.getTime() - this.lastActivityAt.getTime() >=
       5 * 60 * 1000
   ) {
     this.lastActivityAt = now;
@@ -154,7 +164,7 @@ UserSessionSchema.methods.touch = async function () {
   }
 };
 
-// Revoke session
+// Revoke Session
 UserSessionSchema.methods.revoke = async function (
   reason = "logout",
 ) {
@@ -168,6 +178,8 @@ UserSessionSchema.methods.revoke = async function (
 
 // JSON Transform
 UserSessionSchema.set("toJSON", {
+  virtuals: true,
+
   transform(doc, ret) {
     delete ret.refreshTokenHash;
     delete ret.__v;
@@ -176,7 +188,6 @@ UserSessionSchema.set("toJSON", {
   },
 });
 
-// Export
 const UserSession =
   mongoose.models.UserSession ||
   mongoose.model("UserSession", UserSessionSchema);
